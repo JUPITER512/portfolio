@@ -10,10 +10,9 @@
       <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="116" fill="url(#g)"/>
-  <rect width="512" height="512" rx="116" fill="url(#h)"/>
+  <rect width="512" height="512" rx="116" fill="#2742E6"/>
   <g transform="translate(256 256) scale(0.92) translate(-256 -256)"
-     fill="none" stroke="#09090b" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+     fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
     <path d="M92 364 L156 148 L220 364"/>
     <path d="M114 290 L198 290"/>
     <path d="M292 364 L292 148 L356 270 L420 148 L420 364"/>

@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'Syed Ali Murtaza Portfolio',
         short_name: 'Ali\'s Portfolio',
         description: 'A showcase of my skills, experience, and projects.',
-        theme_color: '#09090b',
-        background_color: '#09090b',
+        theme_color: '#F7F6F3',
+        background_color: '#F7F6F3',
         display: 'standalone',
         start_url: '/',
         icons: [
