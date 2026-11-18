@@ -30,12 +30,6 @@ export function Footer() {
           </a>
         </div>
       </div>
-      <div
-        aria-hidden
-        className="pointer-events-none select-none bg-gradient-to-b from-white/[0.08] to-transparent bg-clip-text text-center text-[13vw] whitespace-nowrap font-bold leading-[0.8] tracking-tighter text-transparent"
-      >
-        ALI MURTAZA
-      </div>
     </footer>
   );
 }
