@@ -63,9 +63,13 @@ export const TypewriterEffect = () => {
     >
       <div
         aria-hidden
-        className="absolute -inset-px rounded-2xl bg-gradient-to-br from-indigo-500/40 via-transparent to-cyan-400/30 opacity-70 blur-sm"
+        className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-indigo-500/25 via-violet-500/10 to-cyan-400/20 blur-2xl"
       />
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/80 shadow-2xl shadow-indigo-950/40 backdrop-blur">
+      {/* Spinning gradient border */}
+      <div aria-hidden className="absolute inset-0 overflow-hidden rounded-2xl">
+        <div className="animate-spin-slow absolute -inset-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,transparent_250deg,#818cf8_300deg,#22d3ee_340deg,transparent_360deg)]" />
+      </div>
+      <div className="relative m-px overflow-hidden rounded-[15px] bg-zinc-900/95 shadow-2xl shadow-indigo-950/50 backdrop-blur">
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
           <span className="size-3 rounded-full bg-red-400/80" />
           <span className="size-3 rounded-full bg-amber-400/80" />

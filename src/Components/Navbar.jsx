@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Download, Menu, Search, X } from "lucide-react";
+import { openCommandPalette } from "@components/CommandPalette";
 import { navLinks } from "@data/NavBarData";
 import { handleDownload } from "@utils/CvDownloader";
 import { cn } from "@utils/utils";
@@ -79,6 +80,22 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            onClick={openCommandPalette}
+            aria-label="Open command palette"
+            className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-3 pr-2 text-xs text-zinc-400 transition hover:border-white/25 hover:text-zinc-200 lg:inline-flex"
+          >
+            <Search className="size-3.5" />
+            Search
+            <kbd className="rounded border border-white/10 bg-white/5 px-1.5 font-mono text-[10px]">Ctrl K</kbd>
+          </button>
+          <button
+            onClick={openCommandPalette}
+            aria-label="Open command palette"
+            className="grid size-10 place-items-center rounded-full text-zinc-300 hover:bg-white/5 lg:hidden"
+          >
+            <Search className="size-4" />
+          </button>
           <button onClick={handleDownload} className="btn-ghost hidden !px-4 !py-2 sm:inline-flex">
             <Download className="size-4" />
             Resume

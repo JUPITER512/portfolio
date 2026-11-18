@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
-import { Mail, User, MessageSquare, Send, ArrowUpRight } from "lucide-react";
+import { Mail, User, MessageSquare, Send, ArrowUpRight, Copy, Check } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { notify, loading, error } from "@utils/ToastFunction";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { Section, Reveal } from "@components/Section";
+import { SpotlightCard } from "@components/Effects";
 import { cn } from "@utils/utils";
 import { typeWriterJsonObject } from "@data/Data.json";
 
@@ -54,6 +55,18 @@ const ContactMe = () => {
   });
 
   const [debouncedEmailError, setDebouncedEmailError] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactMe.email);
+      setCopied(true);
+      toast.success("Email copied to clipboard");
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error("Couldn't copy email");
+    }
+  };
   const enteredEmail = watch("email");
 
   useEffect(() => {
@@ -92,6 +105,7 @@ const ContactMe = () => {
   return (
     <Section
       id="contact"
+      index="05"
       eyebrow="Contact"
       title="Let's build something together."
       subtitle="Have a project, a role, or just want to say hi? My inbox is always open and I'll get back to you as soon as I can."
@@ -100,12 +114,13 @@ const ContactMe = () => {
       <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
         <Reveal className="flex flex-col gap-3">
           {channels.map(({ label, value, href, Icon }) => (
+            <SpotlightCard key={label}>
+            <div className="flex items-center">
             <a
-              key={label}
               href={href}
               target={href.startsWith("mailto:") ? undefined : "_blank"}
               rel="noopener noreferrer"
-              className="card group flex items-center gap-4 p-4"
+              className="group flex min-w-0 flex-1 items-center gap-4 p-4"
             >
               <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-300 group-hover:text-white">
                 <Icon className="size-5" />
@@ -116,14 +131,27 @@ const ContactMe = () => {
               </span>
               <ArrowUpRight className="size-4 text-zinc-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
             </a>
+            {label === "Email" && (
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="mr-3 grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 text-zinc-400 transition hover:border-white/25 hover:text-white"
+              >
+                {copied ? <Check className="size-4 text-emerald-400" /> : <Copy className="size-4" />}
+              </button>
+            )}
+            </div>
+            </SpotlightCard>
           ))}
         </Reveal>
 
         <Reveal delay={0.1}>
+          <SpotlightCard>
           <form
             onSubmit={handleSubmit(sendEmail)}
             noValidate
-            className="card space-y-5 p-6 hover:border-white/10 md:p-8"
+            className="space-y-5 p-6 md:p-8"
           >
             {formFields.map(({ id, label, icon: Icon, type, placeholder }) => {
               const message = errors[id]?.message || (id === "email" && debouncedEmailError);
@@ -170,13 +198,14 @@ const ContactMe = () => {
                 "btn w-full !rounded-xl !py-3",
                 disabled
                   ? "cursor-not-allowed bg-white/10 text-zinc-500"
-                  : "bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/20 hover:brightness-110"
+                  : "bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-500 bg-[length:200%_100%] text-white shadow-lg shadow-indigo-500/25 transition-[background-position] duration-500 hover:bg-right"
               )}
             >
               <Send className="size-4" />
               {isSubmitting ? "Sending..." : "Send message"}
             </button>
           </form>
+          </SpotlightCard>
         </Reveal>
       </div>
     </Section>

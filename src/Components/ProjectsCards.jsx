@@ -1,10 +1,12 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Lock, X } from "lucide-react";
+import { ArrowUpRight, Lock, Star, X } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { Reveal } from "@components/Section";
+import { SpotlightCard } from "@components/Effects";
 import { cards } from "@data/ProjectsData";
+import { cn } from "@utils/utils";
 
 const URL_RE = /(https?:\/\/[^\s)]+)/g;
 
@@ -42,26 +44,72 @@ function TechList({ items, max }) {
   );
 }
 
-function ProjectLink({ project, className = "" }) {
+function ProjectLink({ project }) {
   if (project.isPrivate) {
     return (
-      <span className={`btn-ghost cursor-not-allowed opacity-60 ${className}`}>
+      <span className="btn-ghost cursor-not-allowed opacity-60">
         <Lock className="size-4" />
         Private repository
       </span>
     );
   }
   return (
-    <a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`btn-primary ${className}`}
-    >
+    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-primary">
       <FaGithub className="size-4" />
       View repository
       <ArrowUpRight className="size-4" />
     </a>
+  );
+}
+
+function ProjectCard({ card, featured, onOpen }) {
+  return (
+    <SpotlightCard
+      as="button"
+      type="button"
+      onClick={onOpen}
+      className="group flex h-full w-full overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+    >
+      <div className="flex h-full flex-col">
+        <div
+          className={cn(
+            "relative overflow-hidden border-b border-white/10 bg-zinc-900",
+            featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-[300px] lg:flex-1" : "aspect-[16/10]"
+          )}
+        >
+          <img
+            src={card.src}
+            alt={card.title}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-zinc-950/10 to-transparent" />
+          {featured && (
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-zinc-950/70 px-3 py-1 text-xs text-zinc-200 backdrop-blur">
+              <Star className="size-3 fill-amber-300 text-amber-300" />
+              Featured
+            </span>
+          )}
+          <span className="absolute bottom-4 right-4 grid size-9 translate-y-2 place-items-center rounded-full bg-white text-zinc-950 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <ArrowUpRight className="size-4" />
+          </span>
+        </div>
+        <div className="flex flex-col p-5 md:p-6">
+          <h3 className={cn("font-semibold text-zinc-100", featured ? "text-xl" : "text-base")}>{card.title}</h3>
+          <p
+            className={cn(
+              "mt-2 text-sm leading-relaxed text-zinc-400",
+              featured ? "line-clamp-3 md:line-clamp-4" : "line-clamp-2"
+            )}
+          >
+            {card.content}
+          </p>
+          <div className="mt-5">
+            <TechList items={card.tech} max={featured ? 7 : 3} />
+          </div>
+        </div>
+      </div>
+    </SpotlightCard>
   );
 }
 
@@ -82,36 +130,15 @@ export function ProjectCards() {
 
   return (
     <>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Bento: first project spans 2x2 */}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card, i) => (
-          <Reveal key={card.title} delay={(i % 3) * 0.06}>
-            <button
-              type="button"
-              onClick={() => setActive(card)}
-              className="card group flex h-full w-full flex-col overflow-hidden text-left transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-zinc-900">
-                <img
-                  src={card.src}
-                  alt={card.title}
-                  loading="lazy"
-                  className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent" />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-semibold text-zinc-100">{card.title}</h3>
-                  <ArrowUpRight className="size-4 text-zinc-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
-                </div>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-zinc-400">
-                  {card.content}
-                </p>
-                <div className="mt-auto pt-5">
-                  <TechList items={card.tech} max={4} />
-                </div>
-              </div>
-            </button>
+          <Reveal
+            key={card.title}
+            delay={(i % 3) * 0.08}
+            className={cn(i === 0 && "sm:col-span-2 lg:row-span-2")}
+          >
+            <ProjectCard card={card} featured={i === 0} onOpen={() => setActive(card)} />
           </Reveal>
         ))}
       </div>
@@ -124,37 +151,35 @@ export function ProjectCards() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <div
-              className="absolute inset-0 bg-zinc-950/80 backdrop-blur-sm"
-              onClick={() => setActive(null)}
-            />
+            <div className="absolute inset-0 bg-zinc-950/80 backdrop-blur-md" onClick={() => setActive(null)} />
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-label={active.title}
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className="relative flex h-full w-full max-w-2xl flex-col overflow-hidden border border-white/10 bg-zinc-900 sm:h-auto sm:max-h-[90vh] sm:rounded-2xl"
+              initial={{ opacity: 0, y: 40, scale: 0.96, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+              exit={{ opacity: 0, y: 40, scale: 0.96, filter: "blur(8px)" }}
+              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              className="relative flex h-full w-full max-w-2xl flex-col overflow-hidden border border-white/10 bg-zinc-900 shadow-2xl shadow-indigo-950/50 sm:h-auto sm:max-h-[90vh] sm:rounded-2xl"
             >
               <button
                 aria-label="Close"
                 onClick={() => setActive(null)}
-                className="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-zinc-950/70 text-zinc-300 backdrop-blur transition hover:text-white"
+                className="absolute right-3 top-3 z-10 grid size-9 place-items-center rounded-full bg-zinc-950/70 text-zinc-300 backdrop-blur transition hover:rotate-90 hover:text-white"
               >
                 <X className="size-4" />
               </button>
               <div className="overflow-y-auto">
-                <img
-                  src={active.src}
-                  alt={active.title}
-                  className="aspect-video w-full border-b border-white/10 object-cover object-top"
-                />
-                <div className="p-6 md:p-8">
-                  <h3 className="text-2xl font-semibold tracking-tight text-white">
-                    {active.title}
-                  </h3>
+                <div className="relative">
+                  <img
+                    src={active.src}
+                    alt={active.title}
+                    className="aspect-video w-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 to-transparent" />
+                </div>
+                <div className="-mt-10 relative p-6 md:p-8">
+                  <h3 className="text-3xl font-semibold tracking-tight text-white">{active.title}</h3>
                   <div className="mt-4">
                     <TechList items={active.tech} />
                   </div>

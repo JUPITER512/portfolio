@@ -1,13 +1,12 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { Mail } from "lucide-react";
 import { name, typeWriterJsonObject } from "@data/Data.json";
 
 const { contactMe } = typeWriterJsonObject;
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10">
+    <footer className="relative overflow-hidden border-t border-white/10">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6">
         <p className="text-sm text-zinc-500">
           © {new Date().getFullYear()} {name}. Built with React &amp; Tailwind CSS.
@@ -25,11 +24,17 @@ export function Footer() {
           <a
             href="#home"
             aria-label="Back to top"
-            className="ml-2 grid size-9 place-items-center rounded-full border border-white/10 text-zinc-400 transition hover:border-white/25 hover:text-white"
+            className="ml-2 grid size-9 place-items-center rounded-full border border-white/10 text-zinc-400 transition hover:-translate-y-0.5 hover:border-white/25 hover:text-white"
           >
             <ArrowUp className="size-4" />
           </a>
         </div>
+      </div>
+      <div
+        aria-hidden
+        className="pointer-events-none select-none bg-gradient-to-b from-white/[0.08] to-transparent bg-clip-text text-center text-[13vw] whitespace-nowrap font-bold leading-[0.8] tracking-tighter text-transparent"
+      >
+        ALI MURTAZA
       </div>
     </footer>
   );
@@ -43,7 +48,7 @@ export function SocialLink({ href, label, children }) {
       target={href.startsWith("mailto:") ? undefined : "_blank"}
       rel="noopener noreferrer"
       aria-label={label}
-      className="grid size-9 place-items-center rounded-full text-zinc-400 transition hover:bg-white/5 hover:text-white"
+      className="grid size-9 place-items-center rounded-full text-zinc-400 transition hover:-translate-y-0.5 hover:bg-white/5 hover:text-white"
     >
       {children}
     </a>

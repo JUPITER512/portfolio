@@ -62,3 +62,5 @@ export const skillGroups = [
     ],
   },
 ];
+
+export const allSkills = skillGroups.flatMap((g) => g.skills);
