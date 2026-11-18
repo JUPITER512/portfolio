@@ -1,7 +1,7 @@
 {
   "name": "Syed Ali Murtaza",
   "jobTitle": "Software Engineer",
-  "tagline": "Software engineer building data-heavy web apps and the automation around them.",
+  "tagline": "I build robust, data-driven web applications with the MERN stack, from APIs and automation pipelines to polished, responsive interfaces.",
   "descriptionAboutYourSelf": "Innovative and detail-oriented Software Engineer with hands-on experience in full-stack development and a strong enthusiasm for Data Science. Skilled in building robust, data-driven applications using modern technologies, I specialize in the MERN stack, API integration, and web automation. With experience in handling large-scale data processing and building data-heavy web applications, I am passionate about leveraging AI/ML, big data analytics, and data engineering techniques to solve real-world problems and enhance user experiences.",
   "typeWriterJsonObject": {
     "name": "Ali Murtaza",
@@ -16,7 +16,7 @@
   },
   "contentData": {
     "systemsLimited": {
-      "description": "An internship focused on backend development with Node.js. I built two full-stack projects during it: a CRM and ExpenseQL.",
+      "description": "Worked as a Software Engineer Intern at Systems Limited, where I learned backend development using Node.js and built two full-stack projects:",
       "projects": [
         "CRM",
         "ExpenseQL"
@@ -41,7 +41,7 @@
       "logo": "./systems.jpeg"
     },
     "upwork": {
-      "description": "Freelance work for clients: web automation and Discord bots in Python (Selenium, Pycord), a dashboard wired up to third-party APIs, and data-mining scripts that collected and processed thousands of data points.",
+      "description": "During this tenure, I worked as a freelancer on Upwork, where I developed web automation solutions and Discord bots using Python, Selenium, and Pycord. Additionally, I successfully built a dashboard with API integration. I also designed and implemented robust web data mining scripts, efficiently managing and processing thousands of data points to extract valuable insights and automate complex workflows.",
       "images": [
         {
           "src": "./upworkLogo.webp",
@@ -62,15 +62,15 @@
       "logo": "./upworkLogo.webp"
     },
     "bitbash": {
-      "description": "My first engineering role. I wrote Python and JavaScript across automation, bots and frontend work, and spent a lot of time processing large datasets to make automation workflows faster and more reliable.",
+      "description": "I began my journey as a Software Engineer at Bitbash, where I gained experience in Python, JavaScript, Selenium, React, and API integration. I also worked extensively with data handling, processing large datasets, and extracting meaningful insights to improve automation workflows and application efficiency.",
       "achievements": [
-        "Built the company website in React",
-        "Frontend support on Opportunify",
-        "Several web automation tools",
-        "A Discord bot for VoIP servers",
-        "A Chrome extension for ChatGPT using OpenAI Whisper",
-        "Pipelines for processing large datasets",
-        "Pulling insights out of structured and unstructured data"
+        "Developed the company's office website using React.",
+        "Contributed as a frontend support developer on 'Opportunify'.",
+        "Created multiple web automation solutions.",
+        "Built a Discord bot for VoIP servers.",
+        "Developed an OpenAI/Whisper-based Chrome extension for ChatGPT.",
+        "Designed and implemented data processing pipelines to handle large-scale datasets.",
+        "Extracted actionable insights from structured and unstructured data for automation and decision-making."
       ],
       "images": [
         {
@@ -95,44 +95,34 @@
   "project_cards": [
     {
       "description": [
-        "Docker",
         "ReactJS",
-        "Node.js",
-        "ExpressJS",
-        "JWT",
-        "MongoDB",
         "TailwindCSS",
-        "Nodemailer",
-        "Recoil.js",
-        "Ollama AI"
+        "React-Router-Dom",
+        "Vercel (Deploy)",
+        "GSAP",
+        "Axios"
       ],
-      "title": "WebX AI Chat Bot",
-      "src": "./webX.png",
-      "ctaText": "Visit",
-      "ctaLink": "https://github.com/JUPITER512/WebX-Frontend",
-      "content": "A full-stack chat app powered by Ollama models. It has JWT authentication, email notifications through Nodemailer, Recoil for state and a Tailwind UI, and the whole stack runs in Docker. Backend repo: https://github.com/JUPITER512/WebX-Backend",
-      "summary": "Chat app powered by Ollama models",
-      "context": "Personal"
+      "title": "Bitbash",
+      "src": "./Bitbash.png",
+      "ctaText": "Repo is Private",
+      "ctaLink": "",
+      "content": "Developed the official website for BitBash to establish their online business presence. Built with React and Tailwind CSS for a modern, responsive design, the site integrates animated SVG elements using GSAP to enhance visual engagement. Implemented interactive page navigation with React Router DOM, leveraging JavaScript for dynamic behavior. This project demonstrates skills in frontend development and animation, aligning with BitBash's branding and digital strategy."
     },
     {
       "description": [
-        "GraphQL",
         "ReactJS",
+        "RecoilJS",
+        "FlowBite",
         "TailwindCSS",
-        "MongoDB",
-        "Mongo-session",
-        "ExpressJS",
-        "PassportJS",
-        "react-hot-toast",
-        "React-Router-Dom"
+        "Axios",
+        "React-Router-Dom",
+        "OAuth2.0 (Discord)"
       ],
-      "title": "ExpenseQL",
-      "src": "./ExpenseQL.png",
-      "ctaText": "Visit",
-      "ctaLink": "https://github.com/JUPITER512/ExpenseQL",
-      "content": "An expense tracker on the MERN stack with a GraphQL API. You can add, edit and delete expenses and see where the money goes in a circular chart. Sign-in uses Passport, with sessions stored in MongoDB.",
-      "summary": "Expense tracker on a GraphQL API",
-      "context": "Systems Ltd"
+      "title": "Softquant",
+      "src": "./softquant-logo.jpg",
+      "ctaText": "Repo is Private",
+      "ctaLink": "",
+      "content": "SoftQuant (https://softquant.io/) Crypto Dashboard is a comprehensive platform for crypto enthusiasts and traders to monitor various indicators across different timeframes and assets. Users can customize indicator combinations and receive real-time alerts directly to their email or Discord DMs, ensuring they stay updated on important market changes. The app includes OAuth2 integration for Discord, enabling seamless account connectivity for notifications. Key frontend work includes API integration, data filtering, and styling with Tailwind CSS, creating a responsive and efficient user experience tailored for tracking crypto trends and insights."
     },
     {
       "description": [
@@ -151,60 +141,58 @@
       "src": "./CRM.jpg",
       "ctaText": "Visit Repo",
       "ctaLink": "https://github.com/JUPITER512/CRM-Project-Systems",
-      "content": "A customer relationship manager. Managers can add, look up and edit customer records and manage their own profile, behind JWT authentication. React on the front (React Query, React Table, React Hook Form, Recoil) and Node, Express and MongoDB on the back.",
-      "summary": "Customer records manager with JWT auth",
-      "context": "Systems Ltd"
+      "content": "The CRM Suite is a comprehensive Customer Relationship Manager web application designed to help managers store, retrieve, and modify customer information efficiently. This suite includes both a frontend and backend component that work together to provide a robust solution for managing customer relationships and user authentication. Whether you need to manage your profile, handle customer data, or ensure secure access to the system, CRM Suite offers a complete set of features to meet your needs."
     },
     {
       "description": [
+        "GraphQL",
         "ReactJS",
-        "RecoilJS",
-        "FlowBite",
         "TailwindCSS",
-        "Axios",
-        "React-Router-Dom",
-        "OAuth2.0 (Discord)"
+        "MongoDB",
+        "Mongo-session",
+        "ExpressJS",
+        "PassportJS",
+        "react-hot-toast",
+        "React-Router-Dom"
       ],
-      "title": "Softquant",
-      "src": "./softquant-logo.jpg",
-      "ctaText": "Repo is Private",
-      "ctaLink": "",
-      "content": "A dashboard for crypto traders on Softquant (https://softquant.io/). Users combine indicators across assets and timeframes and get alerts by email or Discord DM when something changes. I worked on the frontend: API integration, data filtering, Discord OAuth2 sign-in and the Tailwind UI.",
-      "summary": "Crypto indicator dashboard with alerts",
-      "context": "Client"
+      "title": "ExpenseQL",
+      "src": "./ExpenseQL.png",
+      "ctaText": "Visit",
+      "ctaLink": "https://github.com/JUPITER512/ExpenseQL",
+      "content": "ExpenseQL is a MERN stack application designed as an expense tracker, with added functionalities using GraphQL for efficient data management. The app allows users to perform CRUD operations on expenses and displays a circular graph for a visual overview of their spending. Key features include user authentication, session management with MongoDB, and an intuitive UI that simplifies expense tracking. The project highlights skills in backend and frontend development, utilizing tools like React Query, React Table, and React Hook Form with Yup for seamless data handling and validation."
     },
     {
       "description": [
+        "Docker",
         "ReactJS",
+        "Node.js",
+        "ExpressJS",
+        "JWT",
+        "MongoDB",
         "TailwindCSS",
-        "React-Router-Dom",
-        "Vercel (Deploy)",
-        "GSAP",
-        "Axios"
+        "Nodemailer",
+        "Recoil.js",
+        "Ollama AI"
       ],
-      "title": "Bitbash",
-      "src": "./Bitbash.png",
-      "ctaText": "Repo is Private",
-      "ctaLink": "",
-      "content": "The official Bitbash website. I built it with React and Tailwind CSS, animated the SVG illustrations with GSAP and set up page routing with React Router. Deployed on Vercel.",
-      "summary": "Company website with animated SVGs",
-      "context": "Bitbash"
+      "title": "WebX AI Chat Bot",
+      "src": "./webX.png",
+      "ctaText": "Visit",
+      "ctaLink": "https://github.com/JUPITER512/WebX-Frontend",
+      "content": "WebX AI Chat Bot is a full-stack AI-powered web application enabling secure user authentication, conversational AI-driven chat, and multi-modal interaction. The app employs JWT tokens for user authentication, ensuring secure access, and utilizes Docker for containerized deployment. With a responsive and clean UI built using TailwindCSS and state management through Recoil.js, the chat bot provides a seamless user experience. The integration of Ollama AI models supports dynamic conversational capabilities, and Nodemailer is used for email notifications. This project showcases skills in backend and frontend development, emphasizing AI integration and user-focused design.Backend Repo (https://github.com/JUPITER512/WebX-Backend)"
     },
     {
       "description": [
         "React",
-        "Tailwind CSS",
-        "Framer Motion",
-        "EmailJS",
-        "React Hook Form"
+        "Tailwind",
+        "EmailJs",
+        "Aceternity ui",
+        "React-hook-form"
       ],
       "title": "My Portfolio",
       "src": "./Portfolio.png",
       "ctaText": "Visit Repo",
       "ctaLink": "https://github.com/JUPITER512/portfolio",
-      "content": "This site. React and Tailwind CSS, with Framer Motion for the few bits that move, and EmailJS behind the contact form.",
-      "summary": "The site you are reading",
-      "context": "Personal"
+      "content": "This portfolio showcases my skills and projects, serving as a digital resume to highlight my experience and technical expertise. Built with React, Tailwind CSS, and integrated with EmailJS for seamless communication, it provides visitors with an engaging overview of my work and achievements."
     }
   ],
   "skillsIconColors": {
@@ -269,51 +257,5 @@
     "windows": "#0078D6",
     "bash": "#4EAA25",
     "powershell": "#5391FE"
-  },
-  "about": [
-    "I am a software engineer who works mostly in the MERN stack. Most of what I have built moves or processes a lot of data, whether that is a dashboard pulling from several APIs or a script scraping thousands of records.",
-    "I started at Bitbash in 2023, writing Python and JavaScript: Selenium automations, Discord bots, a Whisper-based Chrome extension and the company website. After that I freelanced on Upwork building automation and data-mining tools, then interned at Systems Limited, where I learned backend development in Node.js and built two full-stack apps.",
-    "Next, I want to go deeper into data engineering, analytics and applied AI/ML."
-  ],
-  "toolbox": [
-    {
-      "group": "Languages",
-      "items": [
-        "JavaScript",
-        "Python",
-        "SQL",
-        "HTML",
-        "CSS"
-      ]
-    },
-    {
-      "group": "Frontend",
-      "items": [
-        "React",
-        "Recoil",
-        "React Query",
-        "React Hook Form",
-        "Tailwind CSS"
-      ]
-    },
-    {
-      "group": "Backend & data",
-      "items": [
-        "Node.js",
-        "Express",
-        "GraphQL",
-        "MongoDB",
-        "SQL databases"
-      ]
-    },
-    {
-      "group": "Tools",
-      "items": [
-        "Docker",
-        "Git & GitHub",
-        "Selenium",
-        "Pycord"
-      ]
-    }
-  ]
+  }
 }

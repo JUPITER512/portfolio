@@ -13,15 +13,21 @@ export default defineConfig({
         name: 'Syed Ali Murtaza Portfolio',
         short_name: 'Ali\'s Portfolio',
         description: 'A showcase of my skills, experience, and projects.',
-        theme_color: '#F7F6F3',
-        background_color: '#F7F6F3',
+        theme_color: '#09090b',
+        background_color: '#09090b',
         display: 'standalone',
         start_url: '/',
         icons: [
-          { src: '/pwa-64x64.png', sizes: '64x64', type: 'image/png' },
-          { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/maskable-icon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+          {
+            src: './favicon.png',
+            sizes: '192x192',
+            type: 'image/png'
+          },
+          {
+            src: './favicon.png',
+            sizes: '512x512',
+            type: 'image/png'
+          }
         ]
       }
     })

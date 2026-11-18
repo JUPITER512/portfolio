@@ -1,32 +1,29 @@
-import { MotionConfig } from "framer-motion";
-import Seo from "@components/Seo";
-import { Header } from "@components/Header";
+import ContactForm from "@pages/Form/ContactForm";
+import Experience from "@pages/Experience/Experience";
+import Hero from "@pages/Hero/Hero";
+import About from "@pages/About/About";
+import Projects from "@pages/Projects/Projects";
+import Skills from "@pages/Skills/Skills";
+import { Navbar } from "@components/Navbar";
 import { Footer } from "@components/Footer";
-import Hero from "@pages/Sections/Hero";
-import Work from "@pages/Sections/Work";
-import Experience from "@pages/Sections/Experience";
-import About from "@pages/Sections/About";
-import Contact from "@pages/Sections/Contact";
+import Seo from "@components/Seo";
 
-const Home = () => (
-  <MotionConfig reducedMotion="user">
-    <Seo />
-    <a
-      href="#work"
-      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
-    >
-      Skip to content
-    </a>
-    <Header />
-    <main>
-      <Hero />
-      <Work />
-      <Experience />
-      <About />
-      <Contact />
-    </main>
-    <Footer />
-  </MotionConfig>
-);
+const Home = () => {
+  return (
+    <>
+      <Seo />
+      <Navbar />
+      <main className="overflow-x-clip">
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <Skills />
+        <ContactForm />
+      </main>
+      <Footer />
+    </>
+  );
+};
 
 export default Home;
