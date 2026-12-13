@@ -6,13 +6,13 @@ const { systemsLimited, upwork, bitbash } = contentData;
 export const experience = [
   {
     ...systemsLimited,
-    highlights: [],
-    tags: systemsLimited.projects,
+    highlights: systemsLimited.achievements ?? [],
+    tags: [...systemsLimited.projects, "React", "TanStack Query", "JWT", "GraphQL"],
   },
   {
     ...upwork,
-    highlights: [],
-    tags: ["Python", "Selenium", "Pycord", "API Integration", "Data Mining"],
+    highlights: upwork.achievements ?? [],
+    tags: ["Python", "Selenium", "Pycord", "API Integration", "Data Mining", "React", "Node.js", "OAuth2", "Airtable API"],
   },
   {
     ...bitbash,

@@ -38,7 +38,13 @@
       "company": "Systems Limited",
       "role": "Software Engineer Intern",
       "period": "Aug 2024 – Nov 2024",
-      "logo": "./systems.jpeg"
+      "logo": "./systems.jpeg",
+      "achievements": [
+        "Built the React frontend of a CRM with 14 protected routes, OTP sign-up, 2 password-recovery flows and 9 forms validated with react-hook-form and yup.",
+        "Connected 17 REST endpoints through one axios client that renews expired JWTs and retries failed calls.",
+        "Added server-side pagination, sorting and filtering to 11 data views with TanStack Query and TanStack Table.",
+        "Created ExpenseQL, a GraphQL expense tracker with 11 API operations over 2 MongoDB collections and Passport session login (course-based learning project)."
+      ]
     },
     "upwork": {
       "description": "During this tenure, I worked as a freelancer on Upwork, where I developed web automation solutions and Discord bots using Python, Selenium, and Pycord. Additionally, I successfully built a dashboard with API integration. I also designed and implemented robust web data mining scripts, efficiently managing and processing thousands of data points to extract valuable insights and automate complex workflows.",
@@ -56,10 +62,18 @@
           "height": 500
         }
       ],
-      "company": "Upwork",
+      "company": "Freelance · Upwork & direct clients",
       "role": "Freelance Software Developer",
       "period": "Mar 2024 – Jul 2024",
-      "logo": "./upworkLogo.webp"
+      "logo": "./upworkLogo.webp",
+      "achievements": [
+        "Delivered the SoftQuant crypto-alert dashboard in React on 12 backend endpoints, with Discord OAuth2 login, custom alerts, indicator filters and paid-only features.",
+        "Automated an Etsy shop's customer replies: unread messages synced to Airtable every 15 minutes, each reply sent only after a person approved it; later ported to Node.js and Puppeteer.",
+        "Developed a multi-threaded Selenium scraper that worked through a 52,972-card list on 2 accounts, documented with a README and 2 setup videos.",
+        "Built a Python video pipeline: AI-generated script, LOVO text-to-speech and Pexels stock clips joined into a narrated MP4 with MoviePy.",
+        "Wrote a Discord bot with py-cord and aiohttp that posts TradingView chart images on request.",
+        "Extracted structured data for clients from web pages and PDFs, including listings exported to Excel with pandas."
+      ]
     },
     "bitbash": {
       "description": "I began my journey as a Software Engineer at Bitbash, where I gained experience in Python, JavaScript, Selenium, React, and API integration. I also worked extensively with data handling, processing large datasets, and extracting meaningful insights to improve automation workflows and application efficiency.",
@@ -70,7 +84,10 @@
         "Built a Discord bot for VoIP servers.",
         "Developed an OpenAI/Whisper-based Chrome extension for ChatGPT.",
         "Designed and implemented data processing pipelines to handle large-scale datasets.",
-        "Extracted actionable insights from structured and unstructured data for automation and decision-making."
+        "Extracted actionable insights from structured and unstructured data for automation and decision-making.",
+        "Built a Facebook Marketplace auto-responder for a plumbing client that runs up to 10 browser profiles in parallel, with reply rules in Google Sheets; shipped 3 versions.",
+        "Wrote an account monitor that sorts each profile into 6 states (good, locked, suspended, appeal, review, logged out) and reports to Google Sheets.",
+        "Collected TikTok Shop creator data (GMV, sales, video and live metrics) into MongoDB, with a progress file so stopped runs resume."
       ],
       "images": [
         {
@@ -95,6 +112,68 @@
   "project_cards": [
     {
       "description": [
+        "Python",
+        "Ollama",
+        "pandas",
+        "statsmodels",
+        "scikit-learn",
+        "pytest",
+        "Claude Code"
+      ],
+      "title": "Cave In at 4 Bits? LLMs Under Social Pressure",
+      "src": "./projects/cave-in.svg",
+      "ctaText": "Link to be added",
+      "ctaLink": "",
+      "content": "M.Sc. research poster, University of Trier (2026). A pre-registered study of whether quantized local LLMs give up correct answers when a user pushes back. 300 MMLU-Pro and ARC-Challenge questions were run through 6 model families (3B–14B) at 4-bit, 8-bit and 16-bit precision, 18 configurations served locally through the Ollama API, for 29,200 logged answers. 4-bit models did not flip more often than 16-bit ones, while a bare \"The answer is X.\" flipped correct answers more often than \"Are you sure?\" in 15 of 18 configurations. Statistics used McNemar tests and GEE, and a verification script checks all 5,570 reported numbers against the raw data. The code was written with Claude Code; I designed and pre-registered the study and interpreted the results."
+    },
+    {
+      "description": [
+        "Python",
+        "Ollama",
+        "Hugging Face datasets",
+        "NumPy",
+        "SciPy",
+        "statsmodels",
+        "Claude Code"
+      ],
+      "title": "Persona Prompting and LLM Truthfulness",
+      "src": "./projects/persona-truthfulness.svg",
+      "ctaText": "Visit Repo",
+      "ctaLink": "https://github.com/JUPITER512/persona-truthfulness",
+      "content": "M.Sc. term paper, University of Trier (2026). Do demographic persona prompts make LLMs repeat human misconceptions? 4 local models were tested under 5 prompt conditions on TruthfulQA (817 questions) and MMLU (1,140 questions), 107,358 answers in total. The result ran opposite to the hypothesis: personas lowered MMLU accuracy in all 12 model–persona cells (by up to 4.7 points), while TruthfulQA scores rose in 9 of 12. Analysis used bootstrap confidence intervals, McNemar tests and Benjamini–Hochberg correction. Parts of the code were written with Claude Code."
+    },
+    {
+      "description": [
+        "JavaScript",
+        "Chrome Extension (MV3)",
+        "Express",
+        "OpenAI API",
+        "Whisper",
+        "Prompt Engineering"
+      ],
+      "title": "AI Chrome Extension for Roman Urdu Prompts",
+      "src": "./projects/chrome-extension.svg",
+      "ctaText": "Visit Repo",
+      "ctaLink": "https://github.com/JUPITER512/chrome-extension",
+      "content": "Built at Bitbash (2023). A Manifest V3 Chrome extension with a local Express server that turns Roman Urdu text into plain English and fixes grammar using few-shot prompts on gpt-3.5-turbo, and transcribes microphone audio with OpenAI Whisper. The server exposes 3 API endpoints."
+    },
+    {
+      "description": [
+        "Python",
+        "LOVO TTS API",
+        "Pexels API",
+        "MoviePy",
+        "PyInstaller"
+      ],
+      "title": "AI YouTube Video Generator",
+      "src": "./projects/youtube-video-generator.svg",
+      "icon": "video",
+      "ctaText": "Client project",
+      "ctaLink": "",
+      "content": "Freelance project. A Python pipeline that turns a topic into a finished YouTube video: an AI tool writes the script, LOVO text-to-speech narrates it in chunks, matching stock clips are downloaded from the Pexels API, and MoviePy joins the clips and narration into a final MP4. Packaged as a desktop executable with PyInstaller."
+    },
+    {
+      "description": [
         "ReactJS",
         "TailwindCSS",
         "React-Router-Dom",
@@ -107,6 +186,21 @@
       "ctaText": "Repo is Private",
       "ctaLink": "",
       "content": "Developed the official website for BitBash to establish their online business presence. Built with React and Tailwind CSS for a modern, responsive design, the site integrates animated SVG elements using GSAP to enhance visual engagement. Implemented interactive page navigation with React Router DOM, leveraging JavaScript for dynamic behavior. This project demonstrates skills in frontend development and animation, aligning with BitBash's branding and digital strategy."
+    },
+    {
+      "description": [
+        "Python",
+        "py-cord",
+        "Discord slash commands",
+        "HTTP",
+        "GoIP gateways"
+      ],
+      "title": "Discord SIM Gateway Bot",
+      "src": "./projects/sim-gateway-bot.svg",
+      "icon": "bot",
+      "ctaText": "Client project",
+      "ctaLink": "",
+      "content": "Built at Bitbash. A Discord bot that controls GoIP SIM gateways over HTTP through 4 slash commands: /reset, /switch, /iccid and /ping. It accepts device ranges such as \"1-3\" or \"all\", locks the channel while an operation runs, and returns the SIM ICCIDs as a file."
     },
     {
       "description": [
@@ -123,6 +217,22 @@
       "ctaText": "Repo is Private",
       "ctaLink": "",
       "content": "SoftQuant (https://softquant.io/) Crypto Dashboard is a comprehensive platform for crypto enthusiasts and traders to monitor various indicators across different timeframes and assets. Users can customize indicator combinations and receive real-time alerts directly to their email or Discord DMs, ensuring they stay updated on important market changes. The app includes OAuth2 integration for Discord, enabling seamless account connectivity for notifications. Key frontend work includes API integration, data filtering, and styling with Tailwind CSS, creating a responsive and efficient user experience tailored for tracking crypto trends and insights."
+    },
+    {
+      "description": [
+        "Python",
+        "py-cord",
+        "aiohttp",
+        "Regex",
+        "chart-img API",
+        "Discord"
+      ],
+      "title": "TradingView Chart Discord Bot",
+      "src": "./projects/tradingview-bot.svg",
+      "icon": "chart",
+      "ctaText": "Client project",
+      "ctaLink": "",
+      "content": "Freelance project for the SoftQuant client. A Discord bot that listens to trading-alert channels, reads the symbol and timeframe from each alert with regular expressions, requests the matching TradingView chart from the chart-img API with aiohttp, and posts the chart image to the mapped channel."
     },
     {
       "description": [

@@ -19,7 +19,18 @@ import {
   SiGraphql,
   SiTailwindcss,
   SiSelenium,
+  SiFastapi,
+  SiPydantic,
+  SiLinux,
+  SiNumpy,
+  SiPandas,
+  SiScikitlearn,
+  SiPytorch,
+  SiJupyter,
+  SiStreamlit,
+  SiN8N,
 } from "react-icons/si";
+import { Braces, BrainCircuit, ChartLine, Network, Repeat, Webhook, Layers } from "lucide-react";
 import { skillsIconColors } from "@data/Data.json";
 
 const color = (key, fallback) => skillsIconColors[key] ?? fallback;
@@ -59,6 +70,41 @@ export const skillGroups = [
       { Icon: FaGitAlt, name: "Git", color: color("git") },
       { Icon: FaGithub, name: "GitHub", color: "#e4e4e7" },
       { Icon: SiSelenium, name: "Selenium", color: "#43B02A" },
+    ],
+  },
+  {
+    title: "Python Engineering",
+    description: "Clean, typed Python services and scripts.",
+    skills: [
+      { Icon: Braces, name: "Object-Oriented Programming", color: "#3776AB" },
+      { Icon: Repeat, name: "Async Programming", color: "#3776AB" },
+      { Icon: Webhook, name: "REST APIs", color: "#a5b4fc" },
+      { Icon: SiFastapi, name: "FastAPI", color: "#009688" },
+      { Icon: SiPydantic, name: "Pydantic", color: "#E92063" },
+      { Icon: SiLinux, name: "Linux", color: color("linux") },
+    ],
+  },
+  {
+    title: "Data Science & ML",
+    description: "From data analysis to neural networks.",
+    skills: [
+      { Icon: SiNumpy, name: "NumPy", color: "#4DABCF" },
+      { Icon: SiPandas, name: "Pandas", color: "#a78bfa" },
+      { Icon: ChartLine, name: "Matplotlib", color: "#11557C" },
+      { Icon: SiScikitlearn, name: "Scikit-learn", color: "#F7931E" },
+      { Icon: SiPytorch, name: "PyTorch", color: "#EE4C2C" },
+      { Icon: SiJupyter, name: "Jupyter", color: "#F37626" },
+      { Icon: Layers, name: "ML Fundamentals", color: "#22d3ee" },
+      { Icon: BrainCircuit, name: "Deep Learning", color: "#22d3ee" },
+      { Icon: Network, name: "Neural Networks", color: "#22d3ee" },
+    ],
+  },
+  {
+    title: "AI App Development",
+    description: "Interfaces and workflows around AI backends.",
+    skills: [
+      { Icon: SiStreamlit, name: "Streamlit", color: "#FF4B4B" },
+      { Icon: SiN8N, name: "n8n", color: "#EA4B71" },
     ],
   },
 ];

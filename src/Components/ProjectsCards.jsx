@@ -1,7 +1,9 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Lock, X } from "lucide-react";
+import { ArrowUpRight, Bot, ChartCandlestick, Clapperboard, Lock, Sparkles, X } from "lucide-react";
+
+const COVER_ICONS = { video: Clapperboard, chart: ChartCandlestick, bot: Bot };
 import { FaGithub } from "react-icons/fa";
 import { Reveal } from "@components/Section";
 import { cards } from "@data/ProjectsData";
@@ -42,12 +44,31 @@ function TechList({ items, max }) {
   );
 }
 
+// Projects without a screenshot get a branded gradient cover instead
+function ProjectCover({ project, className = "" }) {
+  const Icon = COVER_ICONS[project.icon] ?? Sparkles;
+  if (project.src) {
+    return <img src={project.src} alt={project.title} loading="lazy" className={className} />;
+  }
+  return (
+    <div
+      role="img"
+      aria-label={project.title}
+      className={`grid place-items-center bg-gradient-to-br from-indigo-500/25 via-violet-500/15 to-cyan-400/20 ${className}`}
+    >
+      <span className="grid size-14 place-items-center rounded-2xl border border-white/15 bg-zinc-950/40 text-indigo-200 backdrop-blur">
+        <Icon className="size-6" aria-hidden="true" />
+      </span>
+    </div>
+  );
+}
+
 function ProjectLink({ project, className = "" }) {
   if (project.isPrivate) {
     return (
       <span className={`btn-ghost cursor-not-allowed opacity-60 ${className}`}>
         <Lock className="size-4" />
-        Private repository
+        {project.linkNote ?? "Private repository"}
       </span>
     );
   }
@@ -91,10 +112,8 @@ export function ProjectCards() {
               className="card group flex h-full w-full flex-col overflow-hidden text-left transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             >
               <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-zinc-900">
-                <img
-                  src={card.src}
-                  alt={card.title}
-                  loading="lazy"
+                <ProjectCover
+                  project={card}
                   className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/60 to-transparent" />
@@ -146,9 +165,8 @@ export function ProjectCards() {
                 <X className="size-4" />
               </button>
               <div className="overflow-y-auto">
-                <img
-                  src={active.src}
-                  alt={active.title}
+                <ProjectCover
+                  project={active}
                   className="aspect-video w-full border-b border-white/10 object-cover object-top"
                 />
                 <div className="p-6 md:p-8">
